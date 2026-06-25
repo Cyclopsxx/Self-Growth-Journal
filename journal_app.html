@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Daily Self-Care</title>
+  <meta name="theme-color" content="#d6c9b4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Self-Care" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── TOKENS ─────────────────────────────────────── */
+    :root {
+      --paper:    #f5f0e8;
+      --cream:    #faf7f2;
+      --linen:    #ede5d8;
+      --sand:     #d6c9b4;
+      --pebble:   #b8a898;
+      --stone:    #8c7d6e;
+      --bark:     #5a4a3a;
+      --ink:      #2a2018;
+      --gold:     #c8a84b;
+      --gold-lt:  #e8d498;
+      --blush:    #e8cfc8;
+      --sage:     #9aab92;
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'Jost', system-ui, sans-serif;
+
+      --r-xs: 6px;
+      --r-sm: 12px;
+      --r-md: 20px;
+      --r-lg: 32px;
+
+      --shadow-page: 0 8px 40px rgba(42,32,24,0.12);
+      --shadow-card: 0 2px 16px rgba(42,32,24,0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--linen);
+      color: var(--ink);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── COVER HEADER ──────────────────────────────── */
+    header {
+      background: var(--bark);
+      color: var(--cream);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-page);
+    }
+
+    .cover-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px 0;
+    }
+
+    .cover-brand {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--gold-lt);
+      line-height: 1.2;
+    }
+    .cover-brand span {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.62rem;
+      font-weight: 300;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-bottom: 2px;
+    }
+
+    .cover-date {
+      text-align: right;
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      color: var(--sand);
+      line-height: 1.5;
+    }
+
+    /* Gold ribbon divider */
+    .gold-rule {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--gold-lt), var(--gold), transparent);
+      margin: 12px 0 0;
+    }
+
+    /* ── TABS ──────────────────────────────────────── */
+    nav {
+      background: var(--bark);
+      display: flex;
+      padding: 0 16px;
+    }
+    .tab-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 11px 6px;
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sand);
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      color: var(--gold-lt);
+      border-bottom-color: var(--gold);
+    }
+    .tab-btn:hover:not(.active) { color: var(--cream); }
+
+    /* ── PAGE BODY ─────────────────────────────────── */
+    main {
+      flex: 1;
+      padding: 28px 16px 90px;
+      max-width: 520px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ── PAGE HEADER ───────────────────────────────── */
+    .page-header {
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--sand);
+      position: relative;
+    }
+    .page-header::after {
+      content: '✦';
+      position: absolute;
+      bottom: -0.6em;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--linen);
+      padding: 0 10px;
+      color: var(--gold);
+      font-size: 0.75rem;
+    }
+    .page-eyebrow {
+      font-size: 0.62rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--bark);
+      line-height: 1.15;
+    }
+    .page-subtitle {
+      margin-top: 7px;
+      font-size: 0.78rem;
+      color: var(--stone);
+      font-weight: 300;
+      letter-spacing: 0.03em;
+    }
+
+    /* ── FIELD GROUP ───────────────────────────────── */
+    .field-group { margin-bottom: 20px; }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--stone);
+      margin-bottom: 8px;
+    }
+    label::before {
+      content: '';
+      display: inline-block;
+      width: 14px; height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      background: var(--cream);
+      border: 1px solid var(--sand);
+      border-radius: var(--r-sm);
+      padding: 14px 16px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1.65;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    textarea:focus, input[type="text"]:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(200,168,75,0.12);
+    }
+    textarea::placeholder, input::placeholder {
+      color: var(--pebble);
+      font-style: italic;
+      font-weight: 300;
+    }
+    textarea { min-height: 88px; }
+
+    /* ── MOOD ──────────────────────────────────────── */
+    .mood-card {
+      background: var(--cream);
+      border: 1px solid var(--sand);
+      border-radius: var(--r-md);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .mood-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .mood-top label { margin: 0; }
+    .mood-num {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--bark);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--gold-lt);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%; height: 4px;
+      border-radius: 2px;
+      background: var(--linen);
+      outline: none;
+      margin-bottom: 12px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--bark);
+      cursor: pointer;
+      border: 2px solid var(--gold-lt);
+      box-shadow: 0 1px 6px rgba(42,32,24,0.25);
+    }
+    .mood-scale {
+      display: flex;
+      justify-content: space-between;
+    }
+    .mood-scale span {
+      font-size: 0.6rem;
+      letter-spacing: 0.06em;
+      color: var(--stone);
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .mood-scale .emoji { font-size: 1rem; }
+
+    /* ── SAVE BUTTON ───────────────────────────────── */
+    .btn-save {
+      width: 100%;
+      padding: 15px;
+      background: var(--bark);
+      color: var(--gold-lt);
+      border: none;
+      border-radius: var(--r-sm);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      margin-top: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-save::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .btn-save:hover { background: var(--ink); }
+    .btn-save:active { transform: scale(0.98); }
+
+    /* ── TOAST ─────────────────────────────────────── */
+    #toast {
+      position: fixed;
+      bottom: 80px; left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--bark);
+      color: var(--gold-lt);
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 999;
+      white-space: nowrap;
+      border: 1px solid var(--gold);
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ── HISTORY ───────────────────────────────────── */
+    .search-wrap { position: relative; margin-bottom: 22px; }
+    .search-wrap input {
+      padding: 11px 16px 11px 40px;
+      border-radius: 50px;
+      font-size: 0.84rem;
+      min-height: unset;
+    }
+    .search-icon {
+      position: absolute; left: 14px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--pebble); font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    .history-empty {
+      text-align: center; padding: 50px 20px;
+      color: var(--stone);
+    }
+    .history-empty .big { font-size: 2.8rem; margin-bottom: 14px; }
+    .history-empty p { font-size: 0.85rem; line-height: 1.7; }
+
+    .hist-group { margin-bottom: 30px; }
+    .hist-group-label {
+      font-size: 0.65rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--stone); margin-bottom: 10px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .hist-group-label::after {
+      content: ''; flex: 1; height: 1px; background: var(--sand);
+    }
+
+    .hist-card {
+      background: var(--cream);
+      border: 1px solid var(--sand);
+      border-radius: var(--r-md);
+      padding: 18px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+    .hist-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+    }
+    .hist-card.morning::before { background: linear-gradient(90deg, var(--gold), var(--gold-lt), var(--gold)); }
+    .hist-card.evening::before { background: linear-gradient(90deg, var(--bark), var(--stone), var(--bark)); }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 0.6rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px; margin-bottom: 14px;
+    }
+    .badge-morning { background: #f5e8c8; color: #7a5a18; border: 1px solid var(--gold-lt); }
+    .badge-evening { background: #e8e0d8; color: var(--bark); border: 1px solid var(--sand); }
+
+    .card-field { margin-bottom: 10px; }
+    .card-field-lbl {
+      font-size: 0.62rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--pebble); margin-bottom: 3px;
+    }
+    .card-field-val {
+      font-size: 0.88rem; color: var(--ink);
+      font-weight: 300; line-height: 1.55;
+    }
+    .card-mood {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--linen); border-radius: 20px;
+      padding: 5px 14px; font-size: 0.82rem; color: var(--bark);
+      border: 1px solid var(--sand);
+    }
+
+    .card-actions {
+      display: flex; gap: 8px;
+      margin-top: 14px; padding-top: 12px;
+      border-top: 1px solid var(--linen);
+    }
+    .btn-copy, .btn-del {
+      padding: 9px 12px; border-radius: var(--r-xs);
+      font-family: var(--font-body); font-size: 0.7rem;
+      font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase;
+      cursor: pointer; border: 1px solid; transition: background 0.2s, color 0.2s;
+    }
+    .btn-copy {
+      flex: 1; background: var(--paper);
+      border-color: var(--sand); color: var(--bark);
+    }
+    .btn-copy:hover { background: var(--gold-lt); border-color: var(--gold); }
+    .btn-del {
+      background: transparent; border-color: var(--linen);
+      color: var(--pebble);
+    }
+    .btn-del:hover { background: #fde8e8; border-color: #d4a0a0; color: #8a3030; }
+
+    /* ── SCROLLBAR ─────────────────────────────────── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--linen); }
+    ::-webkit-scrollbar-thumb { background: var(--sand); border-radius: 4px; }
+
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+    @media (max-width: 420px) {
+      .tab-btn { font-size: 0.6rem; padding: 10px 4px; }
+      .page-title { font-size: 1.6rem; }
+      main { padding: 20px 14px 80px; }
+    }
+
+    /* ── VALIDATION TAB ────────────────────────────── */
+    .v-options { margin-bottom: 20px; }
+    .v-options-label {
+      font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--stone); margin-bottom: 10px;
+    }
+    .v-toggle-group {
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .v-toggle {
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: 0.78rem; font-weight: 400;
+      cursor: pointer;
+      border: 1px solid var(--sand);
+      background: var(--cream);
+      color: var(--stone);
+      transition: all 0.2s;
+    }
+    .v-toggle.active {
+      background: var(--bark);
+      border-color: var(--bark);
+      color: var(--gold-lt);
+    }
+    .v-toggle:hover:not(.active) { border-color: var(--pebble); color: var(--bark); }
+
+    .v-result {
+      margin-top: 24px;
+      background: var(--cream);
+      border: 1px solid var(--sand);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      animation: fadeUp 0.4s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .v-result.hidden { display: none; }
+
+    .v-result-section { padding: 20px; }
+    .v-result-label {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.65rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--pebble); margin-bottom: 12px;
+    }
+    .v-label-icon {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--bark); color: var(--gold-lt);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; flex-shrink: 0;
+    }
+    .v-result-text {
+      font-size: 0.92rem; font-weight: 300;
+      color: var(--ink); line-height: 1.75;
+      white-space: pre-wrap;
+    }
+    .v-divider {
+      height: 1px; background: var(--linen);
+      margin: 0 20px;
+    }
+    .v-divider.hidden { display: none; }
+
+    /* Loading dots */
+    .v-loading {
+      text-align: center; padding: 36px 20px;
+      color: var(--stone); font-size: 0.82rem;
+      font-style: italic;
+    }
+    .v-loading.hidden { display: none; }
+    .v-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 14px; }
+    .v-dots span {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--pebble);
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+    .v-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .v-dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes pulse {
+      0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+      40% { opacity: 1; transform: scale(1); }
+    }
+
+    .v-error {
+      margin-top: 16px; padding: 14px 16px;
+      background: #fde8e8; border: 1px solid #d4a0a0;
+      border-radius: var(--r-sm); color: #8a3030;
+      font-size: 0.84rem; line-height: 1.5;
+    }
+    .v-error.hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="cover-bar">
+    <div class="cover-brand">
+      <span>My Daily</span>
+      Self-Care Journal
+    </div>
+    <div class="cover-date" id="dateDisplay"></div>
+  </div>
+  <div class="gold-rule"></div>
+  <nav>
+    <button class="tab-btn active" data-tab="morning">☀︎ Morning</button>
+    <button class="tab-btn" data-tab="evening">☽ Evening</button>
+    <button class="tab-btn" data-tab="history">◈ History</button>
+    <button class="tab-btn" data-tab="validate">♡ Rasa</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- MORNING INTENTIONS -->
+  <section class="tab-panel active" id="panel-morning">
+    <div class="page-header">
+      <p class="page-eyebrow">Set your intentions</p>
+      <h1 class="page-title">Morning Intentions</h1>
+      <p class="page-subtitle" id="morning-status">Belum ada niat pagi ini — yuk mulai hari dengan baik.</p>
+    </div>
+
+    <div class="field-group">
+      <label for="m-focus">Fokus Hari Ini</label>
+      <textarea id="m-focus" placeholder="Hal terpenting yang ingin aku selesaikan hari ini…" rows="3"></textarea>
+    </div>
+    <div class="field-group">
+      <label for="m-affirm">Affirmasi Pagi</label>
+      <textarea id="m-affirm" placeholder="Aku percaya bahwa…" rows="3"></textarea>
+    </div>
+    <div class="field-group">
+      <label for="m-care">Janji Self-Care</label>
+      <textarea id="m-care" placeholder="Hari ini aku akan menjaga diriku dengan cara…" rows="2"></textarea>
+    </div>
+    <button class="btn-save" onclick="saveMorning()">Simpan Niat Pagi</button>
+  </section>
+
+  <!-- EVENING REFLECTION -->
+  <section class="tab-panel" id="panel-evening">
+    <div class="page-header">
+      <p class="page-eyebrow">Close the day with gratitude</p>
+      <h1 class="page-title">Evening Reflection</h1>
+      <p class="page-subtitle" id="evening-status">Belum ada refleksi malam ini.</p>
+    </div>
+
+    <div class="field-group">
+      <label for="e-gratitude">3 Hal yang Aku Syukuri</label>
+      <textarea id="e-gratitude" placeholder="1. …&#10;2. …&#10;3. …" rows="4"></textarea>
+    </div>
+    <div class="field-group">
+      <label for="e-reflect">Refleksi Malam</label>
+      <textarea id="e-reflect" placeholder="Apa yang aku pelajari? Apa yang bisa lebih baik besok?" rows="4"></textarea>
+    </div>
+
+    <div class="mood-card">
+      <div class="mood-top">
+        <label>Mood Hari Ini</label>
+        <div class="mood-num" id="mood-num">5</div>
+      </div>
+      <input type="range" id="mood-slider" min="1" max="10" value="5" oninput="updateMood(this.value)" />
+      <div class="mood-scale">
+        <span><span class="emoji">😔</span>1</span>
+        <span><span class="emoji">😐</span>3</span>
+        <span><span class="emoji">🙂</span>5</span>
+        <span><span class="emoji">😊</span>7</span>
+        <span><span class="emoji">🥰</span>10</span>
+      </div>
+    </div>
+    <button class="btn-save" onclick="saveEvening()">Simpan Refleksi Malam</button>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="tab-panel" id="panel-history">
+    <div class="page-header">
+      <p class="page-eyebrow">Your self-care journey</p>
+      <h1 class="page-title">History</h1>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="search-input" placeholder="Cari jurnal…" oninput="renderHistory()" />
+    </div>
+    <div id="history-list"></div>
+  </section>
+
+  <!-- VALIDASI PERASAAN -->
+  <section class="tab-panel" id="panel-validate">
+    <div class="page-header">
+      <p class="page-eyebrow">You are allowed to feel</p>
+      <h1 class="page-title">Validasi Perasaan</h1>
+      <p class="page-subtitle">Ceritakan perasaanmu hari ini — tanpa filter, tanpa penilaian.</p>
+    </div>
+
+    <div class="field-group">
+      <label for="v-feeling">Aku Hari Ini Merasa…</label>
+      <textarea id="v-feeling" placeholder="Tulis apa saja yang sedang kamu rasakan. Tidak perlu rapi, tidak perlu masuk akal." rows="5"></textarea>
+    </div>
+
+    <div class="v-options">
+      <p class="v-options-label">Aku ingin mendapat…</p>
+      <div class="v-toggle-group">
+        <button class="v-toggle active" data-mode="both">Keduanya</button>
+        <button class="v-toggle" data-mode="validate">Validasi saja</button>
+        <button class="v-toggle" data-mode="reflect">Pertanyaan saja</button>
+      </div>
+    </div>
+
+    <button class="btn-save" onclick="runValidation()" id="btn-validate">
+      Kirim ke AI ♡
+    </button>
+
+    <!-- RESULT AREA -->
+    <div id="v-result" class="v-result hidden">
+      <div class="v-result-section" id="v-validation-wrap">
+        <div class="v-result-label">
+          <span class="v-label-icon">♡</span> Validasi Perasaan
+        </div>
+        <div class="v-result-text" id="v-validation"></div>
+      </div>
+
+      <div class="v-divider" id="v-divider"></div>
+
+      <div class="v-result-section" id="v-questions-wrap">
+        <div class="v-result-label">
+          <span class="v-label-icon">◎</span> Pertanyaan Reflektif
+        </div>
+        <div class="v-result-text" id="v-questions"></div>
+      </div>
+
+      <div class="card-actions" style="margin-top:18px; padding-top:14px; border-top:1px solid var(--linen);">
+        <button class="btn-copy" onclick="copyValidation()">Copy ke Claude untuk lanjut ngobrol</button>
+      </div>
+    </div>
+
+    <div id="v-loading" class="v-loading hidden">
+      <div class="v-dots"><span></span><span></span><span></span></div>
+      <p>Sedang merasakan bersamamu…</p>
+    </div>
+
+    <div id="v-error" class="v-error hidden"></div>
+  </section>
+
+</main>
+
+<div id="toast"></div>
+
+<script>
+  // ── DATE ────────────────────────────────────────────
+  const DAYS = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const MONTHS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+
+  function fmtDate(d) { return `${DAYS[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`; }
+  function fmtShort(d) { return `${d.getDate()} ${MONTHS_SHORT[d.getMonth()]} ${d.getFullYear()}`; }
+
+  const now = new Date();
+  document.getElementById('dateDisplay').innerHTML =
+    `${DAYS[now.getDay()]}<br>${now.getDate()} ${MONTHS_SHORT[now.getMonth()]} ${now.getFullYear()}`;
+  const todayKey = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+
+  // ── TABS ────────────────────────────────────────────
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      if (btn.dataset.tab === 'history') renderHistory();
+    });
+  });
+
+  // ── MOOD ────────────────────────────────────────────
+  function updateMood(v) { document.getElementById('mood-num').textContent = v; }
+  function moodEmoji(v) {
+    v = parseInt(v);
+    if (v <= 2) return '😔'; if (v <= 4) return '😐';
+    if (v <= 6) return '🙂'; if (v <= 8) return '😊'; return '🥰';
+  }
+
+  // ── STORAGE ─────────────────────────────────────────
+  function getAll() { try { return JSON.parse(localStorage.getItem('selfcare_entries') || '[]'); } catch { return []; } }
+  function saveEntry(entry) {
+    const all = getAll().filter(e => !(e.date === entry.date && e.type === entry.type));
+    all.unshift(entry);
+    localStorage.setItem('selfcare_entries', JSON.stringify(all));
+  }
+  function deleteEntry(date, type) {
+    localStorage.setItem('selfcare_entries', JSON.stringify(getAll().filter(e => !(e.date === date && e.type === type))));
+  }
+
+  // ── TOAST ───────────────────────────────────────────
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  // ── SAVE MORNING ────────────────────────────────────
+  function saveMorning() {
+    const focus = document.getElementById('m-focus').value.trim();
+    const affirm = document.getElementById('m-affirm').value.trim();
+    const care = document.getElementById('m-care').value.trim();
+    if (!focus && !affirm && !care) { toast('Isi minimal satu bagian dulu ✦'); return; }
+    saveEntry({ type:'morning', date:todayKey, focus, affirm, care, at: new Date().toISOString() });
+    document.getElementById('morning-status').textContent = 'Niat pagi tersimpan ✓';
+    toast('Niat pagi tersimpan ☀︎');
+  }
+
+  // ── SAVE EVENING ────────────────────────────────────
+  function saveEvening() {
+    const gratitude = document.getElementById('e-gratitude').value.trim();
+    const reflect = document.getElementById('e-reflect').value.trim();
+    const mood = parseInt(document.getElementById('mood-slider').value);
+    if (!gratitude && !reflect) { toast('Isi minimal satu bagian dulu ✦'); return; }
+    saveEntry({ type:'evening', date:todayKey, gratitude, reflect, mood, at: new Date().toISOString() });
+    document.getElementById('evening-status').textContent = 'Refleksi malam tersimpan ✓';
+    toast('Refleksi malam tersimpan ☽');
+  }
+
+  // ── COPY ────────────────────────────────────────────
+  function copyEntry(date, type) {
+    const e = getAll().find(x => x.date === date && x.type === type);
+    if (!e) return;
+    let t = `✦ MY DAILY SELF-CARE JOURNAL\n${fmtDate(new Date(date + 'T12:00:00'))}\n${'─'.repeat(36)}\n`;
+    if (type === 'morning') {
+      t += `\n☀︎ MORNING INTENTIONS\n\n`;
+      if (e.focus)  t += `Fokus Hari Ini:\n${e.focus}\n\n`;
+      if (e.affirm) t += `Affirmasi:\n${e.affirm}\n\n`;
+      if (e.care)   t += `Janji Self-Care:\n${e.care}\n`;
+    } else {
+      t += `\n☽ EVENING REFLECTION\n\n`;
+      if (e.gratitude) t += `Syukur:\n${e.gratitude}\n\n`;
+      if (e.reflect)   t += `Refleksi:\n${e.reflect}\n\n`;
+      if (e.mood)      t += `Mood: ${e.mood}/10 ${moodEmoji(e.mood)}\n`;
+    }
+    t += `\n${'─'.repeat(36)}\nSalin ke Claude untuk refleksi & analisis mood 💬`;
+    navigator.clipboard.writeText(t)
+      .then(() => toast('Tersalin! Tempel ke Claude 📋'))
+      .catch(() => toast('Gagal menyalin 😔'));
+  }
+
+  // ── RENDER HISTORY ───────────────────────────────────
+  function renderHistory() {
+    const q = (document.getElementById('search-input')?.value || '').toLowerCase();
+    const all = getAll();
+    const wrap = document.getElementById('history-list');
+    wrap.innerHTML = '';
+
+    if (!all.length) {
+      wrap.innerHTML = `<div class="history-empty"><div class="big">◈</div><p>Jurnal kamu masih kosong.<br>Mulai dengan niat pagi atau refleksi malam!</p></div>`;
+      return;
+    }
+    const filtered = q ? all.filter(e => JSON.stringify(e).toLowerCase().includes(q)) : all;
+    if (!filtered.length) {
+      wrap.innerHTML = `<div class="history-empty"><div class="big">⌕</div><p>Tidak ada hasil untuk "<b>${q}</b>"</p></div>`;
+      return;
+    }
+
+    const groups = {};
+    filtered.forEach(e => { if (!groups[e.date]) groups[e.date] = []; groups[e.date].push(e); });
+
+    Object.keys(groups).sort().reverse().forEach(date => {
+      const d = new Date(date + 'T12:00:00');
+      const g = document.createElement('div');
+      g.className = 'hist-group';
+      g.innerHTML = `<div class="hist-group-label">${fmtShort(d)}</div>`;
+
+      groups[date].forEach(entry => {
+        const card = document.createElement('div');
+        card.className = `hist-card ${entry.type}`;
+        let html = '';
+        if (entry.type === 'morning') {
+          html += `<span class="card-badge badge-morning">☀︎ Morning Intentions</span>`;
+          if (entry.focus)  html += field('Fokus', entry.focus);
+          if (entry.affirm) html += field('Affirmasi', entry.affirm);
+          if (entry.care)   html += field('Self-Care', entry.care);
+        } else {
+          html += `<span class="card-badge badge-evening">☽ Evening Reflection</span>`;
+          if (entry.gratitude) html += field('Syukur', entry.gratitude);
+          if (entry.reflect)   html += field('Refleksi', entry.reflect);
+          if (entry.mood)      html += `<div class="card-mood">${moodEmoji(entry.mood)} Mood ${entry.mood} / 10</div>`;
+        }
+        html += `<div class="card-actions">
+          <button class="btn-copy" onclick="copyEntry('${entry.date}','${entry.type}')">Copy ke Claude</button>
+          <button class="btn-del" onclick="doDelete('${entry.date}','${entry.type}')" title="Hapus">✕</button>
+        </div>`;
+        card.innerHTML = html;
+        g.appendChild(card);
+      });
+      wrap.appendChild(g);
+    });
+  }
+
+  function field(lbl, val) {
+    return `<div class="card-field"><div class="card-field-lbl">${lbl}</div><div class="card-field-val">${val.replace(/\n/g,'<br>')}</div></div>`;
+  }
+  function doDelete(date, type) {
+    if (confirm(`Hapus jurnal ${type==='morning'?'Morning':'Evening'} tanggal ${date}?`)) {
+      deleteEntry(date, type); renderHistory(); toast('Jurnal dihapus.');
+    }
+  }
+
+  // ── VALIDATION TAB ──────────────────────────────────
+  let vMode = 'both';
+  document.querySelectorAll('.v-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.v-toggle').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      vMode = btn.dataset.mode;
+    });
+  });
+
+  async function runValidation() {
+    const feeling = document.getElementById('v-feeling').value.trim();
+    if (!feeling) { toast('Ceritakan dulu perasaanmu ♡'); return; }
+
+    // Get today's journal context if available
+    const all = getAll();
+    const ev = all.find(e => e.date===todayKey && e.type==='evening');
+    const mo = all.find(e => e.date===todayKey && e.type==='morning');
+    let context = '';
+    if (mo) context += `Morning intentions hari ini — Fokus: ${mo.focus || '-'}, Affirmasi: ${mo.affirm || '-'}.\n`;
+    if (ev) context += `Evening reflection hari ini — Syukur: ${ev.gratitude || '-'}, Refleksi: ${ev.reflect || '-'}, Mood: ${ev.mood || '-'}/10.\n`;
+
+    // Build prompt based on mode
+    let systemPrompt = `Kamu adalah teman yang hangat, empatik, dan tidak menghakimi. Kamu berbicara dalam Bahasa Indonesia yang lembut dan personal — seperti teman dekat yang benar-benar peduli. Jangan terdengar seperti terapis atau chatbot. Jangan gunakan kata-kata klise seperti "Aku mengerti" berulang kali. Jadilah tulus dan spesifik terhadap apa yang diceritakan.`;
+
+    let userPrompt = '';
+    if (vMode === 'both') {
+      userPrompt = `Ini yang aku rasakan hari ini:\n"${feeling}"\n${context ? '\nKonteks jurnalku hari ini:\n' + context : ''}\nTolong berikan dua hal:\n1. VALIDASI: Akui dan validasi perasaanku dengan hangat (3-4 kalimat). Gunakan format JSON dengan key "validation" dan "questions".\n2. PERTANYAAN: Berikan 3 pertanyaan reflektif yang lembut untuk membantuku memahami perasaanku lebih dalam.\n\nRespond ONLY in JSON: {"validation": "...", "questions": "1. ...\\n2. ...\\n3. ..."}`;
+    } else if (vMode === 'validate') {
+      userPrompt = `Ini yang aku rasakan hari ini:\n"${feeling}"\n${context ? '\nKonteks jurnalku hari ini:\n' + context : ''}\nTolong validasi perasaanku dengan hangat dan tulus (4-5 kalimat).\n\nRespond ONLY in JSON: {"validation": "...", "questions": ""}`;
+    } else {
+      userPrompt = `Ini yang aku rasakan hari ini:\n"${feeling}"\n${context ? '\nKonteks jurnalku hari ini:\n' + context : ''}\nTolong berikan 3-4 pertanyaan reflektif yang lembut dan dalam untuk membantuku memahami perasaanku.\n\nRespond ONLY in JSON: {"validation": "", "questions": "1. ...\\n2. ...\\n3. ..."}`;
+    }
+
+    // Show loading
+    document.getElementById('v-result').classList.add('hidden');
+    document.getElementById('v-error').classList.add('hidden');
+    document.getElementById('v-loading').classList.remove('hidden');
+    document.getElementById('btn-validate').disabled = true;
+
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-6',
+          max_tokens: 1000,
+          system: systemPrompt,
+          messages: [{ role: 'user', content: userPrompt }]
+        })
+      });
+
+      const data = await res.json();
+      const raw = data.content?.[0]?.text || '';
+      let parsed;
+      try {
+        const clean = raw.replace(/```json|```/g, '').trim();
+        parsed = JSON.parse(clean);
+      } catch {
+        parsed = { validation: raw, questions: '' };
+      }
+
+      // Render result
+      const vWrap = document.getElementById('v-validation-wrap');
+      const qWrap = document.getElementById('v-questions-wrap');
+      const divider = document.getElementById('v-divider');
+
+      if (parsed.validation) {
+        document.getElementById('v-validation').textContent = parsed.validation;
+        vWrap.classList.remove('hidden');
+      } else { vWrap.classList.add('hidden'); }
+
+      if (parsed.questions) {
+        document.getElementById('v-questions').textContent = parsed.questions;
+        qWrap.classList.remove('hidden');
+      } else { qWrap.classList.add('hidden'); }
+
+      divider.classList.toggle('hidden', !parsed.validation || !parsed.questions);
+
+      document.getElementById('v-loading').classList.add('hidden');
+      document.getElementById('v-result').classList.remove('hidden');
+
+      // Save to storage
+      const vEntry = {
+        type: 'validation', date: todayKey,
+        feeling, validation: parsed.validation,
+        questions: parsed.questions, at: new Date().toISOString()
+      };
+      const allE = getAll().filter(e => !(e.date===todayKey && e.type==='validation'));
+      allE.unshift(vEntry);
+      localStorage.setItem('selfcare_entries', JSON.stringify(allE));
+
+    } catch(err) {
+      document.getElementById('v-loading').classList.add('hidden');
+      document.getElementById('v-error').textContent = 'Tidak bisa terhubung ke AI. Pastikan kamu membuka aplikasi ini via server (GitHub Pages), bukan file lokal.';
+      document.getElementById('v-error').classList.remove('hidden');
+    }
+    document.getElementById('btn-validate').disabled = false;
+  }
+
+  function copyValidation() {
+    const feeling = document.getElementById('v-feeling').value.trim();
+    const val = document.getElementById('v-validation').textContent;
+    const q = document.getElementById('v-questions').textContent;
+    let t = `♡ VALIDASI PERASAAN — ${fmtDate(now)}\n${'─'.repeat(36)}\n`;
+    t += `\nPerasaanku:\n${feeling}\n`;
+    if (val) t += `\nValidasi:\n${val}\n`;
+    if (q)   t += `\nPertanyaan Reflektif:\n${q}\n`;
+    t += `\n${'─'.repeat(36)}\nLanjutkan ngobrol dengan Claude 💬`;
+    navigator.clipboard.writeText(t)
+      .then(() => toast('Tersalin! Tempel ke Claude 📋'))
+      .catch(() => toast('Gagal menyalin 😔'));
+  }
+  (function() {
+    const all = getAll();
+    const m = all.find(e => e.date===todayKey && e.type==='morning');
+    const ev = all.find(e => e.date===todayKey && e.type==='evening');
+    if (m) {
+      if (m.focus)  document.getElementById('m-focus').value = m.focus;
+      if (m.affirm) document.getElementById('m-affirm').value = m.affirm;
+      if (m.care)   document.getElementById('m-care').value = m.care;
+      document.getElementById('morning-status').textContent = 'Niat pagi sudah tersimpan ✓';
+    }
+    if (ev) {
+      if (ev.gratitude) document.getElementById('e-gratitude').value = ev.gratitude;
+      if (ev.reflect)   document.getElementById('e-reflect').value = ev.reflect;
+      if (ev.mood) { document.getElementById('mood-slider').value = ev.mood; updateMood(ev.mood); }
+      document.getElementById('evening-status').textContent = 'Refleksi malam sudah tersimpan ✓';
+    }
+  })();
+</script>
+</body>
+</html>
